@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}PhishLab · Scenarios{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">SECURITY AWARENESS LAB</p>
+  <h1>Learn to spot suspicious messages.</h1>
+  <p>Choose one of 50 fictionalized training scenarios. Each exercise explains common warning signs and records only your training choice.</p>
+  <div class="stats"><strong>50</strong><span>awareness scenarios</span><strong>0</strong><span>password fields</span></div>
+</section>
+<h2>Choose a scenario</h2>
+<div class="grid">
+{% for sid, item in scenarios.items() %}
+  <a class="scenario-card" href="{{ url_for('scenario', scenario_id=sid) }}">
+    <span class="number">#{{ "%02d"|format(sid) }}</span>
+    <span class="service">{{ item.brand }}</span>
+    <strong>{{ item.title }}</strong>
+    <span class="muted">{{ item.summary }}</span>
+    <span class="card-link">Start exercise →</span>
+  </a>
+{% endfor %}
+</div>
+{% endblock %}

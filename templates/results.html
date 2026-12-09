@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Results · PhishLab{% endblock %}
+{% block content %}
+<section class="hero compact">
+  <p class="eyebrow">LOCAL REPORT</p>
+  <h1>Simulation results</h1>
+  <p>{{ total }} training response(s) recorded on this computer.</p>
+</section>
+{% if rows %}
+<div class="table-wrap"><table>
+<thead><tr><th>UTC timestamp</th><th>Scenario</th><th>Response</th></tr></thead>
+<tbody>{% for row in rows %}
+<tr><td>{{ row.timestamp_utc }}</td><td>{{ row.scenario_title }}</td><td>{{ row.answer }}</td></tr>
+{% endfor %}</tbody>
+</table></div>
+<p class="muted">Showing the latest 200 entries. Full history: reports/simulation_events.csv</p>
+{% else %}
+<div class="panel"><p>No responses yet. Complete a scenario to see results here.</p></div>
+{% endif %}
+{% endblock %}

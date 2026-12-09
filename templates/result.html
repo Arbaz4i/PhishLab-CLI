@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Exercise complete · PhishLab{% endblock %}
+{% block content %}
+<section class="panel">
+  <p class="eyebrow">EXERCISE COMPLETE</p>
+  <h1>Good job pausing before acting.</h1>
+  <p>Your training response was recorded as:
+    <strong>{{ {"reported":"Report it", "noticed":"Verify independently", "unsure":"Ask for help"}[answer] }}</strong>.
+  </p>
+  <h2>Warning signs to remember</h2>
+  <ul>{% for sign in scenario.signs %}<li>{{ sign }}</li>{% endfor %}</ul>
+  <div class="notice"><strong>Key lesson</strong><p>{{ scenario.lesson }}</p></div>
+  <a class="button-link" href="{{ url_for('index') }}">Try another scenario</a>
+</section>
+{% endblock %}

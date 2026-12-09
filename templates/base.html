@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}PhishLab{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('index') }}">🛡️ PhishLab</a>
+    <nav><a href="{{ url_for('index') }}">Scenarios</a><a href="{{ url_for('results') }}">Results</a></nav>
+  </header>
+  <main class="wrap">
+    <div class="training-banner">TRAINING SIMULATION — NOT A REAL LOGIN PAGE</div>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>Local security-awareness practice. No passwords, OTPs, or payment details are collected.</footer>
+</body>
+</html>
