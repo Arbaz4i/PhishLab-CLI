@@ -1,0 +1,11 @@
+services:
+  phishlab:
+    build: .
+    container_name: phishlab
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - ./reports:/app/reports
+    environment:
+      - PHISHLAB_SECRET=change-this-local-demo-secret
+    restart: unless-stopped
